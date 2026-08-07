@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="mmMind transforms sparse mmWave radar signals into high-fidelity, kinematics-aware tokens for LLM-based human behavior understanding."
+    />
+    <meta property="og:title" content="mmMind — Teaching Foundation Models to Read mmWave" />
+    <meta
+      property="og:description"
+      content="Pose-guided, high-fidelity radar tokenization for human behavior understanding with LLMs."
+    />
+    <meta property="og:image" content="assets/og-public.png" />
+    <title>mmMind | Teaching Foundation Models to Read mmWave</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="paper-header">
+      <nav class="top-nav" aria-label="Page sections">
+        <a class="wordmark" href="#top"><b>mm</b>Mind</a>
+        <div>
+          <a href="#abstract">Abstract</a>
+          <a href="#demo">Demo</a>
+          <a href="#method">Method</a>
+          <a href="#benchmark">Benchmark</a>
+        </div>
+      </nav>
+
+      <main class="hero container" id="top">
+        <div class="institution-mark" aria-label="Peking University">
+          <img src="assets/pku.png" alt="Peking University emblem" />
+          <strong>Peking University</strong>
+        </div>
+        <div class="publication-meta" aria-label="Publication information">
+          <span>arXiv preprint</span>
+          <i aria-hidden="true">·</i>
+          <a href="https://arxiv.org/abs/2608.04127" target="_blank" rel="noopener">2608.04127</a>
+          <i aria-hidden="true">·</i>
+          <span>cs.CV</span>
+          <i aria-hidden="true">·</i>
+          <span>2026</span>
+        </div>
+        <h1>Teaching Foundation Models to Read mmWave</h1>
+        <p class="subtitle">
+          Pose-Guided Kinematic Representation for Human Behavior Understanding
+        </p>
+        <p class="authors">
+          <a href="https://duo-zhang-sensing.github.io/" target="_blank" rel="noopener">Duo Zhang<sup>1,*</sup></a>,
+          Zhehui Yin<sup>1,*</sup>,
+          Zhiyun Yao<sup>1</sup>,
+          Haotong Qin<sup>2</sup>,
+          Xusheng Zhang<sup>1</sup>, Hongliu Yang<sup>1</sup>, Jianyu Sun<sup>1</sup>,<br />
+          Junzhe Wang<sup>1</sup>, Zizhou Fan<sup>1</sup>,
+          Michele Magno<sup>2</sup>,
+          Daqing Zhang<sup>1,3,†</sup>
+        </p>
+        <p class="affiliation">
+          <span><sup>1</sup>Peking University</span>
+          <span><sup>2</sup>ETH Zurich</span>
+          <span><sup>3</sup>Institut Polytechnique de Paris</span>
+        </p>
+        <p class="author-note"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding author</p>
+
+        <div class="link-row" aria-label="Project resources">
+          <a class="resource" href="https://arxiv.org/abs/2608.04127" target="_blank" rel="noopener">
+            <span class="icon">PDF</span> Paper <small>arXiv 2608.04127</small>
+          </a>
+          <a class="resource video-link" href="https://youtu.be/ccmq6U8t-y0?si=pK4Suxxo1sZr-P3F" target="_blank" rel="noopener">
+            <span class="icon">▶</span> Video <small>6-min demo</small>
+          </a>
+          <span class="resource disabled"><span class="icon">&lt;/&gt;</span> Code <small>coming soon</small></span>
+          <span class="resource disabled"><span class="icon">◫</span> Dataset <small>coming soon</small></span>
+        </div>
+      </main>
+    </header>
+
+    <main>
+      <section class="core-focus" aria-labelledby="core-question">
+        <div class="container core-focus-inner">
+          <div class="focus-question">
+            <span class="focus-label">Core research problem</span>
+            <h2 id="core-question">
+              How can sparse wireless radar signals become compact, high-fidelity
+              tokens that an LLM can understand—without losing human kinematics?
+            </h2>
+            <p>
+              Existing tokenizers either collapse radar into 2D spectra, losing
+              explicit 3D body structure, or quantize too early and wash out subtle
+              motion variations.
+            </p>
+          </div>
+          <div class="focus-flow" aria-hidden="true">→</div>
+          <div class="focus-solution">
+            <span class="focus-label">mmMind's solution</span>
+            <h3>Pose-guided kinematic tokenization</h3>
+            <p>
+              Synchronized 3D pose is used only during training to shape the radar
+              representation. The resulting continuous tokens preserve body
+              configuration and temporal dynamics; at inference, radar alone
+              connects directly to the LLM.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container teaser">
+        <img
+          src="assets/overview.png"
+          alt="mmMind converts sparse mmWave point-cloud sequences into continuous kinematic tokens for an LLM."
+        />
+        <p class="figure-caption">
+          <b>mmMind</b> addresses the radar tokenization bottleneck with
+          pose-guided learning: 3D pose shapes a high-fidelity continuous token
+          space during training, while deployment requires radar alone.
+        </p>
+      </section>
+
+      <section class="video-section" id="demo">
+        <div class="container">
+          <h2>Video Demo</h2>
+          <p class="section-intro">
+            A six-minute qualitative walkthrough—from privacy-friendly radar
+            sensing to fine-grained behavior descriptions and multi-turn reasoning.
+          </p>
+          <div class="video-frame">
+            <a
+              class="video-poster"
+              href="https://youtu.be/ccmq6U8t-y0?si=pK4Suxxo1sZr-P3F"
+              target="_blank"
+              rel="noopener"
+              aria-label="Watch the mmMind video demonstration in HD on YouTube"
+            >
+              <img
+                src="https://i.ytimg.com/vi/ccmq6U8t-y0/maxresdefault.jpg"
+                alt="mmMind video demonstration cover"
+                loading="lazy"
+              />
+              <span class="video-shade" aria-hidden="true"></span>
+              <span class="play-button" aria-hidden="true"><i></i></span>
+              <span class="video-poster-label">Watch the 6-minute demo in HD on YouTube&nbsp;↗</span>
+            </a>
+          </div>
+          <p class="video-fallback">
+            Opens on YouTube for consistent HD playback. The video is not hosted by this website.
+          </p>
+        </div>
+      </section>
+
+      <section class="container prose" id="abstract">
+        <h2>Abstract</h2>
+        <p>
+          Large language model agents need to perceive human behavior in physical
+          environments. Millimeter-wave radar provides a privacy-friendly and
+          contactless sensing modality, but its sparse and noisy observations are
+          difficult to align with language. The central bottleneck is efficient,
+          high-fidelity tokenization: existing approaches can discard explicit 3D
+          body structure or coarsen subtle motion through early quantization.
+        </p>
+        <p>
+          We present <b>mmMind</b>, a radar-language model that uses synchronized
+          3D pose as training-only supervision. A spatio-temporal radar encoder is
+          pretrained to capture body configuration and motion dynamics. The pose
+          head is then removed, so inference requires radar alone. The learned
+          continuous tokens are aligned with an LLM for behavior captioning,
+          spatio-temporal question answering, and multi-turn interaction.
+        </p>
+      </section>
+
+      <section class="soft-section" id="contributions">
+        <div class="container">
+          <h2>Contributions</h2>
+          <div class="contribution-grid">
+            <article>
+              <div class="number">01</div>
+              <h3>Pose-guided tokenization</h3>
+              <p>
+                Training-only pose supervision shapes continuous radar tokens to
+                preserve body structure, global displacement, and local motion.
+              </p>
+            </article>
+            <article>
+              <div class="number">02</div>
+              <h3>mmMind-Bench</h3>
+              <p>
+                A large-scale, real-world radar-language benchmark with
+                synchronized pose and fine-grained bilingual annotations.
+              </p>
+            </article>
+            <article>
+              <div class="number">03</div>
+              <h3>Unified reasoning</h3>
+              <p>
+                One radar-language model supports captioning, QA, multi-turn
+                dialogue, and zero-shot generalization to unseen actions.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="container paper-section" id="method">
+        <h2>Method</h2>
+        <p class="section-intro">
+          A three-stage pipeline first learns human kinematics, then aligns radar
+          tokens with language, and finally adapts the LLM for behavior reasoning.
+        </p>
+        <img
+          class="paper-figure"
+          src="assets/method.png"
+          alt="Detailed architecture of mmMind."
+        />
+        <div class="method-grid">
+          <article>
+            <h3><span>1</span> Pose-guided pretraining</h3>
+            <p>
+              Spatial and temporal Transformers encode sparse radar point clouds.
+              A lightweight pose head supervises joint positions, root motion,
+              local articulation, and skeletal consistency.
+            </p>
+          </article>
+          <article>
+            <h3><span>2</span> Radar-language alignment</h3>
+            <p>
+              The pose head is discarded. A two-layer projector maps continuous
+              256-dimensional radar tokens into the LLM embedding space using
+              caption supervision.
+            </p>
+          </article>
+          <article>
+            <h3><span>3</span> Multitask instruction tuning</h3>
+            <p>
+              The projector and LoRA adapters are tuned on captions, single-turn
+              QA, and multi-turn dialogues while the radar encoder stays frozen.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="soft-section" id="benchmark">
+        <div class="container paper-section">
+          <h2>mmMind-Bench</h2>
+          <p class="section-intro">
+            Real-world radar-language data collected across participants,
+            environments, sessions, and commercial devices.
+          </p>
+          <div class="stats">
+            <div><strong>17.9</strong><span>hours</span></div>
+            <div><strong>23</strong><span>participants</span></div>
+            <div><strong>27</strong><span>behaviors</span></div>
+            <div><strong>7</strong><span>environments</span></div>
+          </div>
+          <div class="benchmark-content">
+            <img src="assets/benchmark.png" alt="mmMind-Bench collection and annotation pipeline." />
+            <div>
+              <h3>Human-verified language at multiple levels</h3>
+              <p>
+                Each five-second clip contains concise and detailed captions in
+                English and Chinese, 13 single-turn QA pairs, and four multi-turn
+                dialogues. Annotations cover body state, limb motion, spatial
+                relations, trajectory, speed, temporal order, and contextual
+                reasoning.
+              </p>
+              <p>
+                Participant-, environment-, and session-disjoint splits evaluate
+                generalization to unseen people and indoor settings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container paper-section citation-section">
+        <h2>Citation</h2>
+        <p class="section-intro">If you find mmMind useful, please cite our arXiv preprint.</p>
+        <div class="citation-box">
+          <button type="button" id="copy-citation" aria-label="Copy BibTeX citation">Copy</button>
+          <pre id="bibtex"><code>@misc{zhang2026mmMind,
+  title         = {Teaching Foundation Models to Read mmWave: Pose-Guided Kinematic Representation for Human Behavior Understanding},
+  author        = {Duo Zhang and Zhehui Yin and Zhiyun Yao and Haotong Qin and Xusheng Zhang and Hongliu Yang and Jianyu Sun and Junzhe Wang and Zizhou Fan and Michele Magno and Daqing Zhang},
+  year          = {2026},
+  eprint        = {2608.04127},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2608.04127}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p><b>mmMind</b> · arXiv preprint · 2026</p>
+        <p>Peking University · ETH Zurich · Institut Polytechnique de Paris</p>
+      </div>
+    </footer>
+    <script>
+      const copyButton = document.getElementById("copy-citation");
+      copyButton?.addEventListener("click", async () => {
+        const citation = document.getElementById("bibtex")?.innerText ?? "";
+        await navigator.clipboard.writeText(citation);
+        copyButton.textContent = "Copied";
+        window.setTimeout(() => { copyButton.textContent = "Copy"; }, 1600);
+      });
+
+    </script>
+  </body>
+</html>
