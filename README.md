@@ -51,10 +51,9 @@ LoRA adapters, and dataset will be released after the paper is accepted.
 If you find mmMind useful, please cite our arXiv preprint:
 
 ```bibtex
-@article{zhang2026mmmind,
-  author = {Duo Zhang and Zhehui Yin and Zhiyun Yao and Haotong Qin and Xusheng Zhang and Hongliu Yang and Jianyu Sun and Junzhe Wang and Zizhou Fan and Michele Magno and Daqing Zhang},
+@misc{zhang2026teachingfoundationmodelsread,
   title = {Teaching Foundation Models to Read {mmWave}: Pose-Guided Kinematic Representation for Human Behavior Understanding},
-  journal = {arXiv preprint arXiv:2608.04127},
+  author = {Duo Zhang and Zhehui Yin and Zhiyun Yao and Haotong Qin and Xusheng Zhang and Hongliu Yang and Jianyu Sun and Junzhe Wang and Zizhou Fan and Michele Magno and Daqing Zhang},
   year = {2026},
   eprint = {2608.04127},
   archivePrefix = {arXiv},
