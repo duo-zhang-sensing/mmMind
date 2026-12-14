@@ -15,6 +15,10 @@ Peking University · ETH Zurich · Institut Polytechnique de Paris
 
 ![mmMind overview](site/assets/overview.png)
 
+## News
+
+- December 2026: mmMind has been accepted to AAAI 2027!
+
 ## Overview
 
 Large language model agents need perceptual interfaces that can understand
@@ -40,11 +44,12 @@ multi-turn interaction, and unseen-action generalization.
 - **Unified behavior understanding:** one radar-language model supports
   captioning, spatio-temporal QA, multi-turn dialogue, and unseen actions.
 
-## Release Plan
+## Release Status
 
-The paper, project page, and video demonstration are currently available. The
-training and inference code, pretrained radar encoder, cross-modal projector,
-LoRA adapters, and dataset will be released after the paper is accepted.
+- [x] Paper and project page
+- [x] Video demonstration
+- [ ] Training and inference code (coming soon)
+- [ ] mmMind-Bench dataset (controlled access)
 
 ## Citation
 
